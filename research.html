@@ -10,6 +10,35 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Research page layout: section headings above full-width, numbered paper lists.
+       These rules sit after style.css and override it, so this page needs no other file changed. */
+    .page-head { display: block; }
+    .research { counter-reset: paper; --num-col: 2.25rem; }  /* numbers run on from Working papers into Publications */
+    .paper-section { padding-block: 1.9rem 2.25rem; border-top: 1px solid var(--line); }
+    .paper-section > h2 {
+      margin: 0 0 1.5rem;
+      color: var(--navy);
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .paper { max-width: none; padding-left: var(--num-col); counter-increment: paper; }
+    .paper-title { text-wrap: pretty; }  /* fill the full line instead of two short halves */
+    .paper-title::before {
+      content: counter(paper) ".";
+      position: absolute;
+      left: 0;
+      width: calc(var(--num-col) - 0.7rem);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 760px) {
+      .research { --num-col: 1.9rem; }
+      .paper-section { padding-block: 1.6rem 2rem; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,23 +56,25 @@
     </div>
   </header>
 
-  <main id="main" class="wrap">
+  <main id="main" class="wrap research">
     <header class="page-head">
       <h1>Research</h1>
     </header>
 
     <!--
       To add a paper, copy one <li class="paper"> block and edit it.
+      Papers are numbered automatically in page order, and the numbers run on
+      from Working papers into Publications, so there is nothing to renumber.
       Add class="paper awarded" to draw the gold bar used for award-winning papers.
       To add an expandable abstract, paste this inside a paper's <li>:
         <details class="abstract"><summary>Abstract</summary><p>Abstract text.</p></details>
     -->
 
-    <section class="row" aria-labelledby="working-papers">
+    <section class="paper-section" aria-labelledby="working-papers">
       <h2 id="working-papers">Working papers</h2>
-      <ul class="papers">
+      <ol class="papers">
         <li class="paper">
-          <h3 class="paper-title"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7775882">High-Probability Exactness of McCormick Relaxations for Binary Quadratic Programs with Line-Partitioned Signs</a></h3>
+          <h3 class="paper-title"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7775882"><span class="nowrap">High-Probability</span> Exactness of McCormick Relaxations for Binary Quadratic Programs with <span class="nowrap">Line-Partitioned</span> Signs</a></h3>
           <p class="paper-authors">Xin Chen, <span class="me">Shuai Li</span>, Weijun Xie <span class="order">(alphabetical)</span></p>
           <p class="paper-venue">Submitted to <i>Operations Research</i></p>
           <p class="paper-summary">Line-partitioned sign patterns, motivated by assortment optimization, make the McCormick relaxation of binary quadratic programs exact with high probability.</p>
@@ -53,7 +84,7 @@
         </li>
 
         <li class="paper awarded">
-          <h3 class="paper-title"><a href="https://optimization-online.org/2026/05/optimality-gap-of-tailored-base-surge-policies-decays-exponentially-in-regular-source-lead-times-for-dual-sourcing-models/">The Optimality Gap of Tailored Base-Surge Policies Decays Exponentially in the Regular-Source Lead Time for Dual Sourcing Models</a></h3>
+          <h3 class="paper-title"><a href="https://optimization-online.org/2026/05/optimality-gap-of-tailored-base-surge-policies-decays-exponentially-in-regular-source-lead-times-for-dual-sourcing-models/">The Optimality Gap of Tailored <span class="nowrap">Base-Surge</span> Policies Decays Exponentially in the <span class="nowrap">Regular-Source</span> Lead Time for Dual Sourcing Models</a></h3>
           <p class="paper-authors">Xin Chen, <span class="me">Shuai Li</span>, Weijun Xie <span class="order">(alphabetical)</span></p>
           <p class="paper-venue">Major revision at <i>Management Science</i></p>
           <ul class="paper-awards">
@@ -86,12 +117,12 @@
             <li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5282136">SSRN</a></li>
           </ul>
         </li>
-      </ul>
+      </ol>
     </section>
 
-    <section class="row" aria-labelledby="publications">
+    <section class="paper-section" aria-labelledby="publications">
       <h2 id="publications">Publications</h2>
-      <ul class="papers">
+      <ol class="papers">
         <li class="paper">
           <h3 class="paper-title"><a href="https://doi.org/10.1287/msom.2024.1406">Joint Assortment Optimization and Discrete Marketing Mix Allocation</a></h3>
           <p class="paper-authors"><span class="me">Shuai Li</span>, Zikun Ye, Xin Chen, Weijun Xie</p>
@@ -113,7 +144,7 @@
             <li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3747354">SSRN</a></li>
           </ul>
         </li>
-      </ul>
+      </ol>
     </section>
   </main>
 
